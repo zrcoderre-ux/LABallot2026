@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The California Primary Ballot Quiz — June 2, 2026</title>
+<meta name="description" content="Answer questions about your views and see how each candidate on your June 2 California primary ballot aligns with you.">
+<meta property="og:title" content="The California Primary Ballot Quiz">
+<meta property="og:description" content="Find out how your views align with every candidate on your June 2, 2026 primary ballot.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #f5f3ed;
+    font-family: 'Crimson Text', Georgia, serif;
+    color: #1a1a1a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,160,120,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(120,140,160,0.06) 0%, transparent 50%);
+    padding: 24px 16px 60px;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fffef9;
+    padding: 44px 32px 56px;
+    border: 1px solid #d4d4d0;
+    box-shadow: 0 1px 0 #e8e6df, 0 4px 24px rgba(0,0,0,0.04);
+  }
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 40px; }
+    .container { padding: 32px 20px 40px; }
+  }
+  .kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    font-weight: 600;
+    color: #8a7c5c;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 6.5vw, 60px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: #1a1a1a;
+  }
+  h1.italic { font-style: italic; }
+  .rule { height: 3px; background: #1a1a1a; width: 60px; margin: 22px 0 26px; }
+  .lede { font-size: 18px; line-height: 1.55; color: #333; margin-bottom: 28px; }
+  .lede.small { font-size: 16px; }
+
+  /* INTRO ------------------- */
+  .race-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    margin: 28px 0 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+  }
+  @media (max-width: 500px) { .race-list { grid-template-columns: 1fr; } }
+  .race-list-item {
+    padding: 10px 12px;
+    background: #f5f3ed;
+    border-left: 3px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .race-list-item .check {
+    width: 16px; height: 16px;
+    border: 1.5px solid #888;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .race-list-item.has .check {
+    background: #1a1a1a; border-color: #1a1a1a;
+    position: relative;
+  }
+  .race-list-item.has .check::after {
+    content: '✓';
+    color: #fffef9;
+    position: absolute;
+    font-size: 11px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+  }
+
+  /* BUTTONS ----------------- */
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+  }
+  .btn-primary {
+    background: #1a1a1a;
+    color: #fffef9;
+    padding: 18px 28px;
+    font-size: 13px;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    padding: 14px 22px;
+    font-size: 12px;
+  }
+  .btn-outline:hover { background: #1a1a1a; color: #fffef9; }
+  .btn-ghost {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .btn-ghost:hover { color: #1a1a1a; }
+  .disclaimer {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+    margin-top: 28px;
+    font-style: italic;
+  }
+
+  /* QUIZ -------------------- */
+  .progress-wrap { margin-bottom: 32px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .q-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .q-num .total { opacity: 0.4; font-size: 22px; }
+  .category {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: #8a7c5c;
+    text-transform: uppercase;
+  }
+  .progress-track { height: 2px; background: #e8e6df; }
+  .progress-bar { height: 100%; background: #1a1a1a; transition: width 0.4s ease; }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.8vw, 30px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 10px 0 24px;
+  }
+  .q-affects {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .q-affects strong { color: #1a1a1a; font-weight: 600; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid #d4d4d0;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #1a1a1a;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .option:hover { border-color: #1a1a1a; background: #fafaf7; }
+  .option.selected {
+    border-color: #1a1a1a;
+    background: #1a1a1a;
+    color: #fffef9;
+  }
+  .opt-letter {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    min-width: 18px;
+    padding-top: 2px;
+    opacity: 0.55;
+  }
+  .opt-text { flex: 1; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 28px; }
+  .skip-note { font-family: 'Inter', sans-serif; font-size: 12px; color: #aaa; margin-top: 20px; text-align: center; }
+
+  /* RESULTS ---------------- */
+  .race-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    margin: 24px -32px 28px;
+    padding: 0 32px 4px;
+    border-bottom: 1px solid #e8e6df;
+    scrollbar-width: thin;
+  }
+  @media (max-width: 600px) { .race-tabs { margin: 24px -20px 24px; padding: 0 20px 4px; } }
+  .race-tab {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    color: #888;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .race-tab:hover { color: #1a1a1a; }
+  .race-tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+  .race-header {
+    margin-bottom: 22px;
+  }
+  .race-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .race-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #666;
+  }
+  .top-match {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 22px;
+    background: #1a1a1a;
+    color: #fffef9;
+    margin-bottom: 28px;
+  }
+  .top-match .star {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .top-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    font-weight: 600;
+    opacity: 0.6;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .top-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .top-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    margin-top: 6px;
+    opacity: 0.75;
+  }
+  .party-pill {
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    font-family: 'Inter', sans-serif;
+    vertical-align: middle;
+    letter-spacing: 0.05em;
+  }
+  .party-D { background: #1e40af; }
+  .party-R { background: #991b1b; }
+  .party-G { background: #166534; }
+  .party-NPP, .party-NP { background: #4b5563; }
+  .party-PF { background: #7c2d12; }
+
+  .result-row { margin-bottom: 18px; }
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #bbb;
+    min-width: 22px;
+  }
+  .candidate-info { flex: 1; min-width: 0; }
+  .cand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .cand-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin-top: 1px;
+  }
+  .pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #666;
+  }
+  .pct.top { color: #1a1a1a; }
+  .bar-track {
+    height: 5px;
+    background: #e8e6df;
+    margin-left: 34px;
+  }
+  .bar-fill {
+    height: 100%;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* INFO CARDS --------- */
+  .info-section {
+    padding: 18px;
+    background: #f5f3ed;
+    border: 1px solid #e8e6df;
+    margin-bottom: 14px;
+  }
+  .info-race-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .info-race-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .info-cands { display: flex; flex-direction: column; gap: 10px; }
+  .info-cand {
+    background: #fffef9;
+    padding: 12px 14px;
+    border: 1px solid #e8e6df;
+  }
+  .info-cand-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+  .info-cand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .info-cand-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .info-cand-bio {
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* SHARE PANEL --------- */
+  .share-section {
+    margin: 36px 0 8px;
+    padding: 26px;
+    background: #f5f3ed;
+    border: 1px solid #e8e6df;
+  }
+  .share-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .share-section p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .share-toggle {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid #d4d4d0;
+    margin-bottom: 16px;
+  }
+  .share-toggle button {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 9px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #888;
+    text-transform: uppercase;
+  }
+  .share-toggle button.active { background: #1a1a1a; color: #fffef9; }
+  .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* MODAL ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-content {
+    background: #fffef9;
+    padding: 24px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    border: 1px solid #1a1a1a;
+  }
+  .modal-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .modal-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  #card-preview {
+    width: 100%;
+    margin-bottom: 16px;
+    border: 1px solid #d4d4d0;
+  }
+  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .footer-note {
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: #f5f3ed;
+    border: 1px solid #e8e6df;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #666;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  hr.divider { border: none; height: 1px; background: #e8e6df; margin: 36px 0 28px; }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  section .section-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 22px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<!-- Share modal -->
+<div class="modal-backdrop" id="share-modal">
+  <div class="modal-content">
+    <h3>Your shareable ballot</h3>
+    <p>Right-click or long-press the image to save it, then share wherever you like.</p>
+    <canvas id="card-preview"></canvas>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="download-card">Download Image</button>
+      <button class="btn btn-outline" id="close-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// DATA: Candidates per race + Questions with cross-race scoring
+// ═══════════════════════════════════════════════════════════════════
+
+const RACES = {
+  governor: {
+    title: 'Governor',
+    sub: 'Replaces term-limited Gavin Newsom',
+    candidates: {
+      becerra:      { name: 'Xavier Becerra',       party: 'D', tag: 'Former U.S. HHS Secretary' },
+      porter:       { name: 'Katie Porter',         party: 'D', tag: 'Former U.S. Representative' },
+      steyer:       { name: 'Tom Steyer',           party: 'D', tag: 'Billionaire Activist' },
+      villaraigosa: { name: 'Antonio Villaraigosa', party: 'D', tag: 'Former Mayor of L.A.' },
+      thurmond:     { name: 'Tony Thurmond',        party: 'D', tag: 'Supt. of Public Instruction' },
+      mahan:        { name: 'Matt Mahan',           party: 'D', tag: 'Mayor of San Jose' },
+      hilton:       { name: 'Steve Hilton',         party: 'R', tag: 'Former Fox News Host' },
+      bianco:       { name: 'Chad Bianco',          party: 'R', tag: 'Riverside Co. Sheriff' },
+    },
+  },
+  ag: {
+    title: 'Attorney General',
+    sub: "California's chief law enforcement officer",
+    candidates: {
+      bonta:  { name: 'Rob Bonta',       party: 'D', tag: 'Incumbent AG' },
+      gates:  { name: 'Michael Gates',   party: 'R', tag: 'Former Huntington Beach City Attorney' },
+      mikels: { name: 'Marjorie Mikels', party: 'G', tag: 'Inland Empire Attorney, Activist' },
+    },
+  },
+  ltgov: {
+    title: 'Lieutenant Governor',
+    sub: 'Next in line for governor; sits on UC, CSU, CCC boards',
+    candidates: {
+      ma:        { name: 'Fiona Ma',       party: 'D', tag: 'Current State Treasurer' },
+      tubbs:     { name: 'Michael Tubbs',  party: 'D', tag: 'Former Mayor of Stockton' },
+      fryday:    { name: 'Josh Fryday',    party: 'D', tag: 'Veteran, Newsom Cabinet Member' },
+      romero:    { name: 'Gloria Romero',  party: 'R', tag: 'Former Sen. Majority Leader (ex-Dem)' },
+      kellman:   { name: 'Janelle Kellman',party: 'D', tag: 'Former Sausalito Mayor' },
+    },
+  },
+  insurance: {
+    title: 'Insurance Commissioner',
+    sub: 'Regulates the nation\u2019s largest insurance market',
+    candidates: {
+      allen:     { name: 'Ben Allen',       party: 'D', tag: 'State Senator (SD-24)' },
+      kim:       { name: 'Jane Kim',        party: 'D', tag: 'Former SF Supervisor, WFP' },
+      bradford:  { name: 'Steven Bradford', party: 'D', tag: 'Former State Senator' },
+      wolff:     { name: 'Patrick Wolff',   party: 'D', tag: 'Chess Grandmaster, Financial Analyst' },
+      korsgaden: { name: 'Stacy Korsgaden', party: 'R', tag: 'Insurance Agent' },
+      farren:    { name: 'Merrit Farren',   party: 'R', tag: 'Palisades Fire Survivor' },
+    },
+  },
+  supt: {
+    title: 'Superintendent of Public Instruction',
+    sub: 'Oversees California public K-12 education',
+    candidates: {
+      muratsuchi: { name: 'Al Muratsuchi', party: 'NPP', tag: 'Assemblymember (South Bay)' },
+      newman:     { name: 'Josh Newman',   party: 'NPP', tag: 'Former State Senator' },
+      rendon:     { name: 'Anthony Rendon',party: 'NPP', tag: 'Former Assembly Speaker' },
+      barrera:    { name: 'Richard Barrera',party: 'NPP', tag: 'San Diego Unified Board' },
+      henderson:  { name: 'Nichelle Henderson', party: 'NPP', tag: 'LACCD Trustee' },
+      shaw:       { name: 'Sonja Shaw',    party: 'NPP', tag: 'Chino Valley School Board' },
+      lara:       { name: 'Frank Lara',    party: 'NPP', tag: 'SF Teachers Union VP' },
+      mattammal:  { name: 'Gus Mattammal', party: 'NPP', tag: 'Silicon Valley Tutoring Co.' },
+    },
+  },
+  sheriff: {
+    title: 'L.A. County Sheriff',
+    sub: 'Runs the largest sheriff\u2019s department in the U.S.',
+    candidates: {
+      luna:       { name: 'Robert Luna',      party: 'NP', tag: 'Incumbent Sheriff' },
+      villanueva: { name: 'Alex Villanueva',  party: 'NP', tag: 'Former Sheriff' },
+      strong:     { name: 'Eric Strong',      party: 'NP', tag: 'Retired Division Chief' },
+      bornman:    { name: 'Mike Bornman',     party: 'NP', tag: 'Retired Captain' },
+      carranza:   { name: 'Karla Carranza',   party: 'NP', tag: 'LASD Sergeant' },
+      corbett:    { name: 'Brendan Corbett',  party: 'NP', tag: 'Former Assistant Sheriff' },
+      martinez:   { name: 'Oscar Martinez',   party: 'NP', tag: 'LASD Lieutenant' },
+      white:      { name: 'Andre White',      party: 'NP', tag: 'LASD Detective' },
+    },
+  },
+  sd24: {
+    title: 'State Senate SD-24',
+    sub: 'Replaces termed-out Ben Allen; covers LMU, Westside, South Bay',
+    candidates: {
+      roy:       { name: 'Sion Roy',          party: 'D', tag: 'SMC Board, Cardiologist (Dem Party endorsement)' },
+      goldsmith: { name: 'Brian Goldsmith',   party: 'D', tag: 'Democratic Media Consultant' },
+      erickson:  { name: 'John Erickson',     party: 'D', tag: 'West Hollywood Councilmember' },
+      alegria:   { name: 'Eric Alegria',      party: 'D', tag: 'Former Rancho Palos Verdes Mayor' },
+      ruderman:  { name: 'Nico Ruderman',     party: 'R', tag: 'Republican Challenger' },
+    },
+  },
+};
+
+// Race order for display
+const RACE_ORDER = ['governor', 'ag', 'ltgov', 'insurance', 'supt', 'sheriff', 'sd24'];
+
+// Brand color per race for results bars
+const RACE_COLORS = {
+  governor:  '#1a1a1a',
+  ag:        '#7c2d12',
+  ltgov:     '#5b21b6',
+  insurance: '#0e7490',
+  supt:      '#854d0e',
+  sheriff:   '#1e293b',
+  sd24:      '#166534',
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// QUESTIONS: Each option's `s` (scores) keys are "race.candidate" -> 0-3
+// ═══════════════════════════════════════════════════════════════════
+const QUESTIONS = [
+  // ───── ECONOMY & TAXES ─────
+  {
+    id: 'q1', cat: 'Taxes', affects: ['governor','ltgov','sd24'],
+    q: 'What is your view on California state income taxes?',
+    opts: [
+      { t: 'Cut substantially — eliminate them for those under $100k', s: {'governor.porter':3,'governor.hilton':3,'governor.mahan':2,'governor.bianco':2,'ltgov.romero':3,'sd24.ruderman':3} },
+      { t: 'Keep current rates; raise taxes on billionaires/corporations', s: {'governor.steyer':3,'governor.thurmond':3,'governor.becerra':2,'ltgov.tubbs':3,'ltgov.kellman':2,'sd24.roy':2,'sd24.erickson':3} },
+      { t: 'Hold the line; focus on better government efficiency', s: {'governor.villaraigosa':3,'governor.mahan':3,'governor.becerra':2,'ltgov.ma':3,'ltgov.fryday':2,'sd24.goldsmith':3,'sd24.alegria':2} },
+      { t: 'Lower taxes broadly, including for businesses', s: {'governor.hilton':3,'governor.bianco':3,'ltgov.romero':3,'sd24.ruderman':3} },
+    ],
+  },
+  {
+    id: 'q2', cat: 'Wealth Tax', affects: ['governor','ltgov','sd24'],
+    q: 'Should California enact a one-time tax on billionaires\u2019 assets?',
+    opts: [
+      { t: 'Yes — to backfill federal cuts and fund essential services', s: {'governor.thurmond':3,'governor.steyer':2,'governor.porter':2,'ltgov.tubbs':3,'ltgov.kellman':2,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'No — billionaires will just leave', s: {'governor.hilton':3,'governor.bianco':3,'governor.mahan':2,'governor.villaraigosa':2,'ltgov.romero':3,'ltgov.ma':2,'sd24.goldsmith':2,'sd24.ruderman':3} },
+      { t: 'Maybe — only as part of broader tax reform', s: {'governor.becerra':3,'governor.steyer':2,'ltgov.fryday':3,'sd24.alegria':3} },
+    ],
+  },
+  {
+    id: 'q3', cat: 'Cost of Living', affects: ['governor','ltgov','insurance','sd24'],
+    q: 'What\u2019s the biggest driver of California\u2019s affordability crisis?',
+    opts: [
+      { t: 'Corporate greed and price gouging — government must intervene', s: {'governor.porter':3,'governor.steyer':3,'governor.becerra':2,'governor.thurmond':2,'ltgov.tubbs':3,'ltgov.kellman':2,'insurance.kim':3,'sd24.erickson':3} },
+      { t: 'Over-regulation and high energy/gas costs', s: {'governor.hilton':3,'governor.bianco':3,'governor.mahan':2,'ltgov.romero':3,'insurance.korsgaden':3,'insurance.farren':2,'sd24.ruderman':3} },
+      { t: 'Wages haven\u2019t kept up — raise minimum wage, expand benefits', s: {'governor.thurmond':3,'governor.becerra':2,'governor.steyer':2,'ltgov.tubbs':2,'sd24.erickson':2,'sd24.roy':2} },
+      { t: 'Government has gotten too inefficient and expensive', s: {'governor.mahan':3,'governor.villaraigosa':2,'governor.hilton':2,'ltgov.ma':3,'ltgov.fryday':2,'sd24.goldsmith':3,'sd24.alegria':2} },
+    ],
+  },
+
+  // ───── HOUSING ─────
+  {
+    id: 'q4', cat: 'Housing', affects: ['governor','ltgov','sd24'],
+    q: 'How should California address the housing crisis?',
+    opts: [
+      { t: 'Deregulate — cut CEQA lawsuits, building codes, impact fees', s: {'governor.hilton':3,'governor.mahan':3,'governor.bianco':2,'ltgov.ma':2,'ltgov.romero':2,'sd24.goldsmith':3,'sd24.alegria':2,'sd24.ruderman':2} },
+      { t: 'Treat housing as public infrastructure with major state investment', s: {'governor.becerra':3,'governor.steyer':3,'governor.thurmond':2,'ltgov.tubbs':3,'ltgov.kellman':3,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'Help middle-class buyers via state-backed mortgages and bonds', s: {'governor.villaraigosa':3,'governor.porter':2,'ltgov.ma':2,'ltgov.fryday':2,'sd24.goldsmith':2,'sd24.roy':2} },
+      { t: 'Accelerate construction broadly while protecting renters', s: {'governor.porter':3,'governor.steyer':2,'governor.becerra':2,'ltgov.kellman':3,'ltgov.tubbs':2,'sd24.roy':3,'sd24.erickson':2} },
+    ],
+  },
+
+  // ───── IMMIGRATION ─────
+  {
+    id: 'q5', cat: 'Sanctuary State', affects: ['governor','ag','sheriff','sd24'],
+    q: 'What should be done about California\u2019s sanctuary state law (SB 54)?',
+    opts: [
+      { t: 'Fully repeal — full cooperation with federal immigration enforcement', s: {'governor.bianco':3,'governor.hilton':3,'ag.gates':3,'sheriff.villanueva':3,'sheriff.bornman':2,'sheriff.corbett':2,'sd24.ruderman':3} },
+      { t: 'Keep it; strengthen protections, oversee ICE compliance', s: {'governor.villaraigosa':3,'governor.porter':2,'governor.becerra':2,'ag.bonta':3,'ag.mikels':2,'sheriff.strong':3,'sheriff.luna':2,'sd24.roy':2,'sd24.erickson':3} },
+      { t: 'Go further — work to abolish ICE, expand sanctuary protections', s: {'governor.porter':3,'governor.steyer':2,'governor.thurmond':2,'ag.mikels':3,'sheriff.strong':2,'sd24.erickson':2,'sd24.roy':2} },
+      { t: 'Keep it but allow cooperation on serious violent crimes', s: {'governor.mahan':3,'governor.villaraigosa':2,'governor.becerra':2,'ag.bonta':2,'sheriff.luna':3,'sheriff.carranza':2,'sheriff.white':2,'sd24.goldsmith':3,'sd24.alegria':2} },
+    ],
+  },
+  {
+    id: 'q6', cat: 'Immigrant Healthcare', affects: ['governor','sd24'],
+    q: 'Should undocumented immigrants have access to Medi-Cal?',
+    opts: [
+      { t: 'No — end taxpayer-funded healthcare for undocumented immigrants', s: {'governor.hilton':3,'governor.bianco':3,'sd24.ruderman':3} },
+      { t: 'Yes — healthcare is a human right regardless of status', s: {'governor.becerra':3,'governor.thurmond':3,'governor.steyer':2,'governor.porter':2,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'Keep access but tighten eligibility and fraud controls', s: {'governor.mahan':3,'governor.villaraigosa':2,'sd24.goldsmith':2,'sd24.alegria':2} },
+    ],
+  },
+
+  // ───── PUBLIC SAFETY / CRIMINAL JUSTICE ─────
+  {
+    id: 'q7', cat: 'Crime & Incarceration', affects: ['governor','ag','sheriff'],
+    q: 'What\u2019s your approach to crime and incarceration?',
+    opts: [
+      { t: 'Tougher sentencing, more prisons, reverse decarceration', s: {'governor.hilton':3,'governor.bianco':3,'ag.gates':3,'sheriff.villanueva':3,'sheriff.bornman':2} },
+      { t: 'Fund police but expand community-based prevention', s: {'governor.villaraigosa':3,'governor.mahan':2,'governor.becerra':2,'ag.bonta':3,'sheriff.luna':3,'sheriff.strong':2,'sheriff.white':2} },
+      { t: 'Focus on root causes — mental health, addiction, housing', s: {'governor.thurmond':3,'governor.porter':2,'governor.steyer':2,'ag.mikels':3,'sheriff.strong':3,'sheriff.carranza':2} },
+      { t: 'Enforce Prop 36 fully but pair with rehabilitation', s: {'governor.mahan':3,'governor.becerra':2,'governor.villaraigosa':2,'ag.bonta':2,'sheriff.luna':2,'sheriff.corbett':2,'sheriff.martinez':2} },
+    ],
+  },
+  {
+    id: 'q8', cat: 'Homelessness', affects: ['governor','sheriff'],
+    q: 'How should California address homelessness?',
+    opts: [
+      { t: 'Mandate treatment; tiny homes/shelters over permanent housing', s: {'governor.mahan':3,'governor.hilton':2,'governor.bianco':2,'sheriff.luna':2,'sheriff.corbett':2} },
+      { t: 'Aggressive enforcement — clear encampments, hold cities accountable', s: {'governor.bianco':3,'governor.hilton':3,'sheriff.villanueva':3,'sheriff.bornman':2} },
+      { t: 'Invest heavily in permanent affordable housing', s: {'governor.thurmond':3,'governor.becerra':2,'governor.steyer':2,'sheriff.strong':3} },
+      { t: 'Combine mental health intervention with rapid housing placement', s: {'governor.porter':3,'governor.villaraigosa':3,'governor.becerra':2,'sheriff.strong':2,'sheriff.luna':2,'sheriff.white':2} },
+    ],
+  },
+  {
+    id: 'q9', cat: 'AG-Sheriff Cooperation', affects: ['ag','sheriff'],
+    q: 'How should the LA Sheriff\u2019s Department handle ongoing oversight investigations and lawsuits?',
+    opts: [
+      { t: 'Fully cooperate; embrace civilian oversight and reform', s: {'ag.bonta':3,'ag.mikels':2,'sheriff.strong':3,'sheriff.luna':2,'sheriff.white':2} },
+      { t: 'Resist what amounts to political overreach into law enforcement', s: {'ag.gates':3,'sheriff.villanueva':3,'sheriff.bornman':2,'sheriff.corbett':2,'sheriff.martinez':2} },
+      { t: 'Cooperate selectively while defending operational independence', s: {'sheriff.luna':2,'sheriff.carranza':2,'sheriff.white':2,'sheriff.bornman':2,'ag.bonta':2} },
+    ],
+  },
+  {
+    id: 'q10', cat: 'Deputy Accountability', affects: ['ag','sheriff'],
+    q: 'On allegations of deputy "gangs" or misconduct within LASD:',
+    opts: [
+      { t: 'Aggressive investigation and prosecution; major cultural reform needed', s: {'ag.bonta':3,'ag.mikels':3,'sheriff.strong':3,'sheriff.carranza':2} },
+      { t: 'Acknowledge concerns but defend the department\u2019s integrity', s: {'sheriff.villanueva':3,'sheriff.bornman':2,'sheriff.corbett':2,'sheriff.martinez':2,'ag.gates':2} },
+      { t: 'Continue current reform path under Luna; trust the process', s: {'sheriff.luna':3,'sheriff.white':2,'ag.bonta':2} },
+    ],
+  },
+
+  // ───── CLIMATE & ENERGY ─────
+  {
+    id: 'q11', cat: 'Climate Policy', affects: ['governor','ltgov','insurance','sd24'],
+    q: 'How should California handle climate policy and energy costs?',
+    opts: [
+      { t: 'Roll back climate regulations to lower gas/electricity prices', s: {'governor.hilton':3,'governor.bianco':3,'ltgov.romero':3,'insurance.korsgaden':2,'insurance.farren':2,'sd24.ruderman':3} },
+      { t: 'Tax oil/gas profits heavily; aggressively transition to clean energy', s: {'governor.steyer':3,'governor.thurmond':2,'ltgov.tubbs':2,'ltgov.kellman':3,'insurance.kim':3,'insurance.allen':2,'sd24.erickson':2,'sd24.roy':2} },
+      { t: 'Keep climate goals but balance with refinery operations and reliability', s: {'governor.porter':3,'governor.mahan':3,'governor.villaraigosa':3,'ltgov.ma':2,'ltgov.fryday':3,'insurance.bradford':2,'insurance.allen':3,'sd24.goldsmith':3,'sd24.alegria':2} },
+      { t: 'Treat clean energy as public investment to lower bills for everyone', s: {'governor.becerra':3,'governor.steyer':2,'ltgov.kellman':2,'ltgov.tubbs':2,'insurance.allen':2,'sd24.erickson':2,'sd24.roy':3} },
+    ],
+  },
+  {
+    id: 'q12', cat: 'Gas Tax', affects: ['governor','ltgov','sd24'],
+    q: 'Should California suspend its state gas tax?',
+    opts: [
+      { t: 'Yes — suspend or eliminate immediately', s: {'governor.bianco':3,'governor.hilton':3,'governor.mahan':3,'governor.thurmond':2,'ltgov.romero':3,'ltgov.ma':2,'sd24.ruderman':3,'sd24.goldsmith':2} },
+      { t: 'No — needed for roads and transit', s: {'governor.becerra':3,'governor.porter':3,'governor.steyer':3,'governor.villaraigosa':3,'ltgov.tubbs':3,'ltgov.kellman':3,'ltgov.fryday':2,'sd24.erickson':3,'sd24.roy':3,'sd24.alegria':2} },
+    ],
+  },
+
+  // ───── HEALTHCARE ─────
+  {
+    id: 'q13', cat: 'Healthcare Vision', affects: ['governor','ltgov','sd24'],
+    q: 'What\u2019s your vision for California healthcare?',
+    opts: [
+      { t: 'Move toward single-payer / Medicare for All in the state', s: {'governor.steyer':3,'governor.becerra':3,'governor.thurmond':2,'ltgov.tubbs':3,'ltgov.kellman':2,'sd24.erickson':3,'sd24.roy':3} },
+      { t: 'Strengthen Medi-Cal and ACA, expand access incrementally', s: {'governor.becerra':2,'governor.porter':3,'governor.villaraigosa':2,'ltgov.ma':3,'ltgov.fryday':3,'sd24.goldsmith':2,'sd24.alegria':3,'sd24.roy':2} },
+      { t: 'Reduce government role; focus on market competition and cost', s: {'governor.hilton':3,'governor.bianco':3,'governor.mahan':2,'ltgov.romero':3,'sd24.ruderman':3} },
+      { t: 'Universal coverage funded by wealth and corporate taxes', s: {'governor.thurmond':3,'governor.steyer':2,'ltgov.tubbs':2,'sd24.erickson':2} },
+    ],
+  },
+
+  // ───── INSURANCE-SPECIFIC ─────
+  {
+    id: 'q14', cat: 'Wildfire Insurance', affects: ['insurance','sd24'],
+    q: 'How should California handle the homeowner insurance crisis after wildfires?',
+    opts: [
+      { t: 'Create a state-run public "natural disaster insurance for all"', s: {'insurance.kim':3,'insurance.farren':2,'sd24.erickson':2,'sd24.roy':3} },
+      { t: 'Public-private partnership; share risk to keep insurers in state', s: {'insurance.bradford':3,'insurance.allen':2,'sd24.alegria':2,'sd24.goldsmith':2} },
+      { t: 'Aggressive home hardening, defensible space, and accountability', s: {'insurance.allen':3,'insurance.farren':3,'insurance.bradford':2,'sd24.roy':2,'sd24.alegria':2} },
+      { t: 'Let the market work; loosen rate restrictions so insurers stay', s: {'insurance.korsgaden':3,'insurance.wolff':2,'sd24.ruderman':2,'sd24.goldsmith':2} },
+    ],
+  },
+  {
+    id: 'q15', cat: 'Insurance Industry', affects: ['insurance'],
+    q: 'On the role of the Insurance Commissioner regarding the insurance industry:',
+    opts: [
+      { t: 'Be an aggressive watchdog; mandate loss ratios; cap profits', s: {'insurance.kim':3,'insurance.bradford':2,'insurance.allen':2} },
+      { t: 'Balance consumer protection with insurer solvency and presence', s: {'insurance.allen':3,'insurance.bradford':3,'insurance.farren':2,'insurance.wolff':2} },
+      { t: 'Deregulate where possible; let market forces work', s: {'insurance.korsgaden':3,'insurance.wolff':2} },
+      { t: 'Tie insurance to climate accountability; expose fossil-fuel ties', s: {'insurance.allen':3,'insurance.kim':3} },
+    ],
+  },
+
+  // ───── EDUCATION ─────
+  {
+    id: 'q16', cat: 'School Priorities', affects: ['governor','supt','sd24'],
+    q: 'What\u2019s the priority for California public schools?',
+    opts: [
+      { t: 'Fully fund schools, raise teacher pay, expand early childhood', s: {'governor.thurmond':3,'governor.becerra':2,'governor.steyer':2,'governor.porter':2,'supt.muratsuchi':3,'supt.newman':3,'supt.rendon':3,'supt.barrera':3,'supt.henderson':2,'supt.lara':2,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'Expand charter schools, school choice, career-technical', s: {'governor.bianco':3,'governor.hilton':2,'governor.mahan':2,'supt.shaw':3,'supt.mattammal':3,'sd24.ruderman':3} },
+      { t: 'Rigorous teacher accountability — grade, reward, fire underperformers', s: {'governor.hilton':3,'governor.mahan':2,'supt.shaw':2,'supt.mattammal':2} },
+      { t: 'Provide two years of free college tuition', s: {'governor.porter':3,'governor.thurmond':2,'governor.steyer':2,'supt.muratsuchi':2,'supt.rendon':2,'sd24.roy':2,'sd24.erickson':2} },
+    ],
+  },
+  {
+    id: 'q17', cat: 'Education Culture', affects: ['supt'],
+    q: 'On contested education issues — pronouns, gender identity policy, parental notification:',
+    opts: [
+      { t: 'Protect student rights; oppose mandatory parental notification', s: {'supt.barrera':3,'supt.henderson':3,'supt.muratsuchi':2,'supt.lara':3,'supt.rendon':2} },
+      { t: 'Require parental notification; uphold parental rights primacy', s: {'supt.shaw':3,'supt.mattammal':2} },
+      { t: 'Avoid these culture-war fights; focus on academics and budgets', s: {'supt.newman':3,'supt.muratsuchi':2,'supt.rendon':2} },
+    ],
+  },
+  {
+    id: 'q18', cat: 'Standardized Testing', affects: ['supt'],
+    q: 'On standardized testing in California schools:',
+    opts: [
+      { t: 'Reform/reduce testing; it harms learning and equity', s: {'supt.henderson':3,'supt.lara':3,'supt.barrera':2} },
+      { t: 'Strengthen testing for accountability and college readiness', s: {'supt.shaw':3,'supt.mattammal':3,'supt.muratsuchi':2} },
+      { t: 'Balance testing with portfolio/project-based assessment', s: {'supt.newman':2,'supt.rendon':2,'supt.muratsuchi':2,'supt.barrera':2} },
+    ],
+  },
+
+  // ───── CORPORATE POWER ─────
+  {
+    id: 'q19', cat: 'Corporate Power', affects: ['governor','ag','ltgov'],
+    q: 'How should the state treat large corporations?',
+    opts: [
+      { t: 'Take them on — close loopholes, raise taxes, break up monopolies', s: {'governor.steyer':3,'governor.porter':3,'governor.thurmond':2,'ag.bonta':3,'ag.mikels':3,'ltgov.tubbs':3,'ltgov.kellman':2} },
+      { t: 'Hold them accountable while keeping CA business-friendly', s: {'governor.becerra':3,'governor.villaraigosa':2,'governor.mahan':2,'ag.bonta':2,'ltgov.ma':3,'ltgov.fryday':3} },
+      { t: 'Cut regulations and taxes to keep them from leaving', s: {'governor.hilton':3,'governor.bianco':3,'governor.mahan':2,'ag.gates':3,'ltgov.romero':3} },
+    ],
+  },
+
+  // ───── FEDERAL RELATIONS ─────
+  {
+    id: 'q20', cat: 'Federal Relations', affects: ['governor','ag','ltgov'],
+    q: 'How should California relate to the Trump administration?',
+    opts: [
+      { t: 'Fight back hard — sue, resist, defend California values', s: {'governor.becerra':3,'governor.porter':3,'governor.steyer':2,'ag.bonta':3,'ag.mikels':2,'ltgov.tubbs':3,'ltgov.kellman':2} },
+      { t: 'Cooperate where possible, especially on immigration', s: {'governor.hilton':3,'governor.bianco':3,'ag.gates':3,'ltgov.romero':3} },
+      { t: 'Pragmatic partnership where helpful; push back where needed', s: {'governor.villaraigosa':3,'governor.mahan':3,'governor.becerra':2,'ag.bonta':2,'ltgov.ma':3,'ltgov.fryday':3} },
+      { t: 'Use state power to protect vulnerable residents from federal overreach', s: {'governor.thurmond':3,'governor.porter':2,'governor.steyer':2,'ag.mikels':3,'ag.bonta':2,'ltgov.tubbs':2,'ltgov.kellman':3} },
+    ],
+  },
+
+  // ───── AG-SPECIFIC ─────
+  {
+    id: 'q21', cat: 'AG Priorities', affects: ['ag'],
+    q: 'What should the Attorney General prioritize?',
+    opts: [
+      { t: 'Aggressive litigation against the federal government', s: {'ag.bonta':3,'ag.mikels':2} },
+      { t: 'Tough-on-crime enforcement; rein in progressive prosecutors', s: {'ag.gates':3} },
+      { t: 'Civil rights, anti-surveillance, peace-and-justice litigation', s: {'ag.mikels':3,'ag.bonta':2} },
+      { t: 'Consumer protection, antitrust, environmental enforcement', s: {'ag.bonta':3,'ag.mikels':2} },
+    ],
+  },
+
+  // ───── LT GOV SPECIFIC ─────
+  {
+    id: 'q22', cat: 'Higher Education', affects: ['ltgov','supt'],
+    q: 'On UC/CSU tuition and the cost of college:',
+    opts: [
+      { t: 'Freeze tuition; major debt-free college push', s: {'ltgov.tubbs':3,'ltgov.kellman':3,'ltgov.fryday':2,'supt.muratsuchi':2,'supt.rendon':2} },
+      { t: 'Tuition aid targeted at low/middle-income students', s: {'ltgov.ma':3,'ltgov.fryday':3,'supt.newman':2,'supt.muratsuchi':2,'supt.barrera':2} },
+      { t: 'Reform colleges first — cut administrative bloat, eliminate remedial', s: {'ltgov.romero':3,'ltgov.ma':2,'supt.shaw':2,'supt.mattammal':2} },
+      { t: 'Tie costs to outcomes; expand workforce/CTE pathways', s: {'ltgov.fryday':2,'ltgov.kellman':2,'supt.muratsuchi':2,'supt.mattammal':2} },
+    ],
+  },
+
+  // ───── GOVERNOR-SPECIFIC ─────
+  {
+    id: 'q23', cat: 'Leadership Style', affects: ['governor','sd24'],
+    q: 'What kind of leader does California need most?',
+    opts: [
+      { t: 'A seasoned insider who knows how to run agencies', s: {'governor.becerra':3,'governor.villaraigosa':3,'sd24.alegria':3,'sd24.roy':2} },
+      { t: 'An outsider who will shake up Sacramento', s: {'governor.steyer':3,'governor.hilton':3,'governor.mahan':2,'sd24.goldsmith':2,'sd24.ruderman':3} },
+      { t: 'A reformer challenging corporate and special interests', s: {'governor.porter':3,'governor.steyer':2,'governor.thurmond':2,'sd24.erickson':3,'sd24.roy':3} },
+      { t: 'A law-and-order leader restoring safety and accountability', s: {'governor.bianco':3,'governor.hilton':2} },
+    ],
+  },
+
+  // ───── SHERIFF-SPECIFIC ─────
+  {
+    id: 'q24', cat: 'Sheriff Style', affects: ['sheriff'],
+    q: 'What\u2019s most important in the next LA County Sheriff?',
+    opts: [
+      { t: 'Stability and continued reform after recent turmoil', s: {'sheriff.luna':3,'sheriff.white':2,'sheriff.strong':2} },
+      { t: 'Bold law-and-order leadership; restore deputy morale', s: {'sheriff.villanueva':3,'sheriff.bornman':3,'sheriff.corbett':2,'sheriff.martinez':2} },
+      { t: 'Major reform, transparency, civilian oversight', s: {'sheriff.strong':3,'sheriff.carranza':2,'sheriff.white':2} },
+      { t: 'A fresh generation; new approach to community policing', s: {'sheriff.white':3,'sheriff.strong':2,'sheriff.carranza':2} },
+    ],
+  },
+  {
+    id: 'q25', cat: 'County Jails', affects: ['sheriff','ag'],
+    q: 'On conditions in LA County jails (currently subject of AG lawsuit):',
+    opts: [
+      { t: 'Major decarceration; close jail capacity; invest in alternatives', s: {'sheriff.strong':3,'sheriff.carranza':2,'ag.mikels':3,'ag.bonta':2} },
+      { t: 'Reform conditions but maintain capacity; new mental-health facilities', s: {'sheriff.luna':3,'sheriff.white':2,'sheriff.bornman':2,'ag.bonta':3} },
+      { t: 'Restore order first; expand capacity; tougher discipline', s: {'sheriff.villanueva':3,'sheriff.corbett':2,'sheriff.martinez':2,'ag.gates':3} },
+    ],
+  },
+
+  // ───── SD-24 specific ─────
+  {
+    id: 'q26', cat: 'Palisades Recovery', affects: ['sd24','insurance'],
+    q: 'On the rebuilding of the Palisades Fire area:',
+    opts: [
+      { t: 'Streamline permitting; let people rebuild fast on their own land', s: {'sd24.goldsmith':3,'sd24.alegria':3,'sd24.ruderman':2,'insurance.farren':3,'insurance.korsgaden':2} },
+      { t: 'Major state involvement; community rebuilding with affordability requirements', s: {'sd24.roy':3,'sd24.erickson':3,'insurance.kim':2,'insurance.bradford':2} },
+      { t: 'Buyout programs for highest-risk areas; encourage relocation', s: {'sd24.roy':2,'insurance.bradford':3,'insurance.allen':2} },
+    ],
+  },
+
+  // ───── EXPERIENCE/BACKGROUND ─────
+  {
+    id: 'q27', cat: 'Background', affects: ['governor','ltgov','supt','sd24'],
+    q: 'Which kind of experience matters most for office?',
+    opts: [
+      { t: 'Executive — federal cabinet, mayoral, business operations', s: {'governor.becerra':3,'governor.villaraigosa':3,'governor.steyer':2,'ltgov.ma':3,'ltgov.tubbs':2,'sd24.alegria':2,'sd24.roy':2} },
+      { t: 'Legislative oversight and policy expertise', s: {'governor.porter':3,'governor.thurmond':2,'ltgov.kellman':2,'supt.muratsuchi':3,'supt.newman':3,'supt.rendon':3,'sd24.erickson':2} },
+      { t: 'Frontline professional experience (doctor, teacher, deputy)', s: {'supt.barrera':3,'supt.lara':3,'supt.henderson':2,'sd24.roy':3,'sd24.erickson':2} },
+      { t: 'Activist/outsider energy unbought by special interests', s: {'governor.steyer':2,'governor.porter':2,'ltgov.tubbs':3,'ltgov.kellman':2,'supt.shaw':2,'supt.mattammal':2,'sd24.goldsmith':2} },
+    ],
+  },
+
+  // ───── ADDITIONAL ECONOMIC ─────
+  {
+    id: 'q28', cat: 'Family Support', affects: ['governor','ltgov','supt','sd24'],
+    q: 'Which family-support policy is most important?',
+    opts: [
+      { t: 'Universal free childcare for working families', s: {'governor.porter':3,'governor.becerra':2,'governor.thurmond':2,'ltgov.tubbs':3,'ltgov.kellman':2,'supt.barrera':2,'supt.rendon':3,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'Expand the Earned Income Tax Credit for low-income families', s: {'governor.thurmond':3,'governor.becerra':2,'ltgov.ma':3,'ltgov.fryday':2,'sd24.alegria':2} },
+      { t: 'Lower the cost of essentials — groceries, utilities, gas', s: {'governor.hilton':3,'governor.mahan':3,'governor.bianco':2,'governor.becerra':2,'ltgov.romero':3,'sd24.goldsmith':2,'sd24.ruderman':3} },
+      { t: 'Paid family leave and stronger labor protections', s: {'governor.steyer':3,'governor.porter':2,'governor.thurmond':2,'ltgov.kellman':3,'ltgov.tubbs':2,'sd24.erickson':2,'sd24.roy':2} },
+    ],
+  },
+
+  // ───── DEMOCRACY / TRANSPARENCY ─────
+  {
+    id: 'q29', cat: 'Money in Politics', affects: ['governor','ag','ltgov','sd24'],
+    q: 'On corporate PAC money in California politics:',
+    opts: [
+      { t: 'Ban corporate PACs from state campaigns', s: {'governor.steyer':3,'governor.porter':3,'ag.mikels':3,'ltgov.tubbs':3,'ltgov.kellman':2,'sd24.erickson':3} },
+      { t: 'Disclosure and limits are enough; don\u2019t restrict speech', s: {'governor.becerra':2,'governor.mahan':2,'governor.hilton':2,'governor.bianco':2,'ag.gates':2,'ltgov.ma':2,'sd24.goldsmith':2,'sd24.alegria':2} },
+      { t: 'No reform needed; the system works as designed', s: {'governor.bianco':2,'governor.hilton':2,'ltgov.romero':2,'sd24.ruderman':2} },
+    ],
+  },
+
+  // ───── AI / TECH ─────
+  {
+    id: 'q30', cat: 'AI Regulation', affects: ['governor','ltgov','sd24'],
+    q: 'On AI regulation in California:',
+    opts: [
+      { t: 'Tax AI usage to fund support for displaced workers', s: {'governor.steyer':3,'governor.thurmond':2,'governor.porter':2,'ltgov.tubbs':2,'sd24.erickson':2} },
+      { t: 'Strong consumer/worker protections without crushing innovation', s: {'governor.becerra':3,'governor.porter':2,'governor.villaraigosa':2,'ltgov.kellman':2,'ltgov.fryday':3,'sd24.roy':3,'sd24.alegria':2} },
+      { t: 'Light-touch regulation; California must lead in AI', s: {'governor.mahan':3,'governor.hilton':2,'governor.bianco':2,'ltgov.ma':3,'ltgov.romero':2,'sd24.goldsmith':3,'sd24.ruderman':2} },
+    ],
+  },
+
+  // ───── ROUNDING OUT INSURANCE ─────
+  {
+    id: 'q31', cat: 'Insurance Politics', affects: ['insurance'],
+    q: 'On insurance commissioners going to work for the industry after leaving office:',
+    opts: [
+      { t: 'Should be banned — it\u2019s a clear conflict of interest', s: {'insurance.allen':3,'insurance.kim':2,'insurance.bradford':2} },
+      { t: 'Disclosure and a cooling-off period are sufficient', s: {'insurance.bradford':3,'insurance.farren':2,'insurance.wolff':2} },
+      { t: 'No restriction needed; let regulators move freely', s: {'insurance.korsgaden':2,'insurance.wolff':2} },
+    ],
+  },
+
+  // ───── ADDITIONAL SUPT ─────
+  {
+    id: 'q32', cat: 'School Choice', affects: ['supt'],
+    q: 'On charter schools and school choice:',
+    opts: [
+      { t: 'Expand significantly; provide alternatives to traditional public schools', s: {'supt.shaw':3,'supt.mattammal':3} },
+      { t: 'Maintain strong oversight but allow high-performing charters', s: {'supt.newman':2,'supt.muratsuchi':2,'supt.rendon':2} },
+      { t: 'Limit expansion; focus resources on traditional public schools', s: {'supt.barrera':3,'supt.henderson':3,'supt.lara':3} },
+    ],
+  },
+
+  // ───── ADDITIONAL ECONOMIC INSURANCE ─────
+  {
+    id: 'q33', cat: 'Fossil Fuels', affects: ['governor','ltgov','insurance','sd24'],
+    q: 'Should California state pensions/insurance investments divest from fossil fuels?',
+    opts: [
+      { t: 'Yes — full divestment from oil and gas', s: {'governor.steyer':3,'governor.thurmond':3,'governor.porter':2,'ltgov.tubbs':3,'ltgov.kellman':3,'insurance.kim':3,'insurance.allen':2,'sd24.erickson':3,'sd24.roy':2} },
+      { t: 'Partial divestment; engagement may be more effective', s: {'governor.becerra':3,'governor.villaraigosa':2,'ltgov.ma':2,'ltgov.fryday':3,'insurance.allen':2,'insurance.bradford':2,'sd24.roy':2,'sd24.alegria':2} },
+      { t: 'No — fiduciary duty comes first', s: {'governor.hilton':3,'governor.bianco':3,'governor.mahan':2,'ltgov.romero':3,'insurance.korsgaden':3,'insurance.wolff':2,'sd24.goldsmith':2,'sd24.ruderman':3} },
+    ],
+  },
+
+  // ───── ROUNDING OUT SHERIFF ─────
+  {
+    id: 'q34', cat: 'Police Funding', affects: ['governor','sheriff'],
+    q: 'On police and law enforcement funding:',
+    opts: [
+      { t: 'Increase substantially — hire more deputies, expand capacity', s: {'governor.bianco':3,'governor.hilton':3,'sheriff.villanueva':3,'sheriff.bornman':3,'sheriff.corbett':2,'sheriff.martinez':2} },
+      { t: 'Maintain current funding with focus on community policing', s: {'governor.villaraigosa':3,'governor.mahan':2,'governor.becerra':2,'sheriff.luna':3,'sheriff.white':2,'sheriff.carranza':2} },
+      { t: 'Reallocate some funding to mental health and prevention', s: {'governor.thurmond':3,'governor.porter':3,'governor.steyer':2,'sheriff.strong':3,'sheriff.white':2} },
+    ],
+  },
+
+  // ───── LT GOV TIEBREAKER ─────
+  {
+    id: 'q35', cat: 'Lt. Gov. Vision', affects: ['ltgov'],
+    q: 'How should the Lieutenant Governor use the office\u2019s platform?',
+    opts: [
+      { t: 'Reform higher education from inside — UC/CSU/CCC boards', s: {'ltgov.tubbs':2,'ltgov.kellman':2,'ltgov.fryday':3,'ltgov.romero':3} },
+      { t: 'Build statewide profile to run for governor next', s: {'ltgov.ma':3,'ltgov.tubbs':2} },
+      { t: 'Champion specific causes (climate, equity, etc.) statewide', s: {'ltgov.kellman':3,'ltgov.tubbs':3,'ltgov.fryday':2} },
+      { t: 'Run a tight, efficient ceremonial office; don\u2019t overreach', s: {'ltgov.ma':2,'ltgov.romero':2} },
+    ],
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// INFO CARDS for non-quiz races
+// ═══════════════════════════════════════════════════════════════════
+const INFO_RACES = [
+  {
+    title: 'Secretary of State',
+    desc: 'Oversees CA elections, business registry, and the State Archives.',
+    candidates: [
+      { name: 'Shirley Weber', party: 'D', tag: 'Incumbent', bio: 'First Black woman to serve as CA Secretary of State. Running for a second term. Has expanded voter access, championed reparations, and modernized the office.' },
+      { name: 'Don Wagner', party: 'R', tag: 'OC Supervisor', bio: 'Orange County Supervisor and former Assemblymember. Endorsed by the California GOP.' },
+    ],
+  },
+  {
+    title: 'State Controller',
+    desc: 'Audits state finances, disburses state funds, sits on dozens of boards.',
+    candidates: [
+      { name: 'Malia Cohen', party: 'D', tag: 'Incumbent', bio: 'First Black woman elected California Controller. Former SF Supervisor and Board of Equalization chair. Running for second term.' },
+      { name: 'Herb Morgan', party: 'R', tag: 'CPA', bio: 'CPA and former bank executive. Endorsed by the California GOP.' },
+    ],
+  },
+  {
+    title: 'State Treasurer',
+    desc: 'Manages CA\u2019s investments and bond sales; sits on pension boards.',
+    candidates: [
+      { name: 'Eleni Kounalakis', party: 'D', tag: 'Termed-out Lt. Governor', bio: 'Former US Ambassador to Hungary; current Lt. Gov. dropped governor bid and now running for Treasurer. Businesswoman background.' },
+      { name: 'Anna Caballero', party: 'D', tag: 'State Senator', bio: 'Long-serving state senator from the Central Valley. Known for fiscal moderation and rural issues.' },
+      { name: 'Tony Vazquez', party: 'D', tag: 'Board of Equalization', bio: 'BOE member, former Santa Monica mayor.' },
+      { name: 'Jennifer Hawks', party: 'R', tag: 'GOP-endorsed', bio: 'Conservative challenger with the California GOP endorsement.' },
+    ],
+  },
+  {
+    title: 'U.S. House — CA-36',
+    desc: 'Ted Lieu\u2019s district; the LMU area following 2025 redistricting.',
+    candidates: [
+      { name: 'Ted Lieu', party: 'D', tag: 'Incumbent', bio: 'House Democratic Caucus Vice Chair. Air Force veteran. Solidly progressive; known for tech policy and Trump opposition. Considered safe Democratic seat.' },
+      { name: 'Melissa Toomim', party: 'R', tag: 'Returning Challenger', bio: 'Ran against Lieu in 2024 and lost decisively. Returning for another attempt.' },
+      { name: 'Claire Anderson', party: 'D', tag: 'Primary Challenger', bio: 'Democratic primary challenger seeking to push Lieu from the left.' },
+      { name: 'Houston Brignano', party: 'R', tag: 'Challenger', bio: 'Republican challenger.' },
+      { name: 'Rustin Knudtson', party: 'R', tag: 'Challenger', bio: 'Republican challenger.' },
+      { name: 'Ivan Perkins', party: 'R', tag: 'Challenger', bio: 'Republican challenger.' },
+    ],
+  },
+  {
+    title: 'State Assembly — AD-61',
+    desc: 'Tina McKinnor\u2019s district covering LMU and surrounding areas.',
+    candidates: [
+      { name: 'Tina McKinnor', party: 'D', tag: 'Incumbent', bio: 'Progressive Democrat first elected in 2022. Focuses on housing affordability, racial equity, and labor. Endorsed by major unions and the CA Democratic Party.' },
+    ],
+  },
+  {
+    title: 'L.A. County Assessor',
+    desc: 'Values all taxable property in LA County (2.8M+ parcels).',
+    candidates: [
+      { name: 'Jeffrey Prang', party: 'NP', tag: 'Incumbent (since 2014)', bio: 'Three-term Assessor. Former West Hollywood Mayor (4 terms). Widely endorsed by current Board of Supervisors, Mayor Bass, and Democratic clubs.' },
+    ],
+  },
+  {
+    title: 'L.A. Superior Court Judges',
+    desc: 'Multiple contested judicial seats. Most voters research via the LA County Bar Association ratings (\u201cWell Qualified,\u201d \u201cQualified,\u201d \u201cNot Qualified\u201d) and endorsements from groups like La Defensa, La Forward, the LA Times, and the LA County Democratic Party.',
+    candidates: [
+      { name: 'Resources', party: '', tag: '', bio: 'For judicial races, check: (1) LA County Bar Association ratings at lacba.org, (2) The LA Times editorial board endorsements, (3) Voter guides from La Defensa, LA Forward, or Thrive LA depending on your political lean, and (4) Each candidate\u2019s ballot statement on the LA County Registrar\u2019s site.' },
+    ],
+  },
+  {
+    title: 'State Board of Equalization \u2014 District 4',
+    desc: 'Oversees property tax administration and certain state tax appeals.',
+    candidates: [
+      { name: 'Tom Umberg', party: 'D', tag: 'State Senator', bio: 'Endorsed by California Democratic Party. State Senator and former Assemblymember.' },
+      { name: 'Mauro A. Orozco', party: 'NP', tag: 'Challenger', bio: 'No party preference candidate.' },
+      { name: 'Nancy D. Young', party: 'NP', tag: 'Challenger', bio: 'No party preference candidate.' },
+    ],
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════
+const state = {
+  stage: 'intro', // intro | quiz | results
+  currentQ: 0,
+  answers: {}, // { qId: optionIndex }
+  activeRaceTab: 'governor',
+  shareMode: 'top', // 'top' or 'full'
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════
+const app = document.getElementById('app');
+
+function render() {
+  if (state.stage === 'intro') renderIntro();
+  else if (state.stage === 'quiz') renderQuiz();
+  else if (state.stage === 'results') renderResults();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderIntro() {
+  app.innerHTML = `
+    <div class="kicker">June 2, 2026 Primary · Los Angeles</div>
+    <h1>The California<br><span style="font-style:italic">Ballot Quiz</span></h1>
+    <div class="rule"></div>
+    <p class="lede">
+      ${QUESTIONS.length} questions about your views on taxes, housing, immigration, public safety, climate, healthcare, and education. Your answers will be scored against every candidate across seven contested races on your ballot.
+    </p>
+    <p class="lede small" style="color:#666">
+      One unified quiz \u2014 your answer on immigration enforcement, for example, scores against Governor, Attorney General, Sheriff, and State Senate candidates simultaneously.
+    </p>
+    <div class="race-list">
+      ${RACE_ORDER.map(rk => {
+        const r = RACES[rk];
+        const n = Object.keys(r.candidates).length;
+        return `<div class="race-list-item has"><div class="check"></div><div><strong>${r.title}</strong> <span style="color:#888">· ${n} candidates</span></div></div>`;
+      }).join('')}
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">Begin Quiz →</button>
+    <p class="disclaimer">
+      Positions sourced from candidate websites, debates, voter guides (CalMatters, KQED, LAist, Ballotpedia), and public statements. This is a research tool, not an endorsement. Information cards for Secretary of State, Controller, Treasurer, U.S. House, State Assembly, L.A. Assessor, judges, and Board of Equalization appear after the quiz.
+    </p>
+  `;
+}
+
+function renderQuiz() {
+  const q = QUESTIONS[state.currentQ];
+  const progress = (state.currentQ / QUESTIONS.length) * 100;
+  const affectsList = q.affects.map(rk => RACES[rk].title).join(' · ');
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <div class="q-num">Q ${String(state.currentQ + 1).padStart(2,'0')}<span class="total"> / ${QUESTIONS.length}</span></div>
+        <div class="category">${q.cat}</div>
+      </div>
+      <div class="progress-track"><div class="progress-bar" style="width:${progress}%"></div></div>
+    </div>
+    <div class="question">${q.q}</div>
+    <div class="q-affects">Affects: <strong>${affectsList}</strong></div>
+    <div class="options" id="options">
+      ${q.opts.map((opt, idx) => `
+        <button class="option ${state.answers[q.id] === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+          <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
+          <span class="opt-text">${opt.t}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="nav-row">
+      ${state.currentQ > 0 ? '<button class="btn-ghost" onclick="prevQ()">← Previous</button>' : '<span></span>'}
+      ${state.answers[q.id] !== undefined ? '<button class="btn-ghost" onclick="nextQ()">Skip / Next →</button>' : '<button class="btn-ghost" onclick="nextQ()">Skip →</button>'}
+    </div>
+    <p class="skip-note">You can skip any question. Skipped questions don\u2019t count against any candidate.</p>
+  `;
+}
+
+function selectOption(idx) {
+  const q = QUESTIONS[state.currentQ];
+  state.answers[q.id] = idx;
+  // Auto-advance after brief pause
+  setTimeout(() => {
+    if (state.currentQ < QUESTIONS.length - 1) {
+      state.currentQ++;
+      render();
+    } else {
+      state.stage = 'results';
+      render();
+    }
+  }, 220);
+  // Immediate visual feedback
+  document.querySelectorAll('.option').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+}
+
+function nextQ() {
+  if (state.currentQ < QUESTIONS.length - 1) {
+    state.currentQ++;
+  } else {
+    state.stage = 'results';
+  }
+  render();
+}
+
+function prevQ() {
+  if (state.currentQ > 0) state.currentQ--;
+  render();
+}
+
+function startQuiz() {
+  state.stage = 'quiz';
+  state.currentQ = 0;
+  state.answers = {};
+  render();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════════════════════════
+function computeResults() {
+  // results[raceKey] = [ { key, name, party, tag, pct, score, max } ]
+  const results = {};
+  RACE_ORDER.forEach(rk => {
+    const candidates = RACES[rk].candidates;
+    const totals = {}, maxPossible = {};
+    Object.keys(candidates).forEach(c => { totals[c] = 0; maxPossible[c] = 0; });
+
+    QUESTIONS.forEach(q => {
+      if (!q.affects.includes(rk)) return;
+      // For each candidate, max from this question = highest score across options for them
+      Object.keys(candidates).forEach(c => {
+        const key = `${rk}.${c}`;
+        let maxFromQ = 0;
+        q.opts.forEach(opt => {
+          const s = opt.s[key] || 0;
+          if (s > maxFromQ) maxFromQ = s;
+        });
+        maxPossible[c] += maxFromQ;
+      });
+
+      const ansIdx = state.answers[q.id];
+      if (ansIdx !== undefined) {
+        const opt = q.opts[ansIdx];
+        Object.keys(candidates).forEach(c => {
+          const key = `${rk}.${c}`;
+          totals[c] += (opt.s[key] || 0);
+        });
+      }
+    });
+
+    const ranked = Object.keys(candidates).map(c => ({
+      key: c,
+      ...candidates[c],
+      score: totals[c],
+      max: maxPossible[c],
+      pct: maxPossible[c] > 0 ? Math.round((totals[c] / maxPossible[c]) * 100) : 0,
+    })).sort((a, b) => b.pct - a.pct);
+
+    results[rk] = ranked;
+  });
+  return results;
+}
+
+function renderResults() {
+  const results = computeResults();
+  const activeRace = state.activeRaceTab;
+  const raceData = RACES[activeRace];
+  const ranked = results[activeRace];
+  const color = RACE_COLORS[activeRace];
+
+  app.innerHTML = `
+    <div class="kicker">Your Results · Tap any race below</div>
+    <h1 class="italic">How you align</h1>
+    <div class="rule"></div>
+    <p class="lede small">
+      Based on your ${Object.keys(state.answers).length} answers, here\u2019s how closely your views match each candidate\u2019s stated positions across all seven races. Switch races using the tabs.
+    </p>
+
+    <div class="race-tabs" id="race-tabs">
+      ${RACE_ORDER.map(rk => `
+        <button class="race-tab ${rk === activeRace ? 'active' : ''}" onclick="switchRace('${rk}')">
+          ${RACES[rk].title}
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="race-header">
+      <div class="race-title">${raceData.title}</div>
+      <div class="race-sub">${raceData.sub}</div>
+    </div>
+
+    ${ranked[0].max > 0 ? `
+      <div class="top-match">
+        <span class="star">★</span>
+        <div>
+          <div class="top-label">Your strongest match</div>
+          <div class="top-name">${ranked[0].name}<span class="party-pill party-${ranked[0].party}">${ranked[0].party}</span></div>
+          <div class="top-tag">${ranked[0].tag} · ${ranked[0].pct}% alignment</div>
+        </div>
+      </div>
+    ` : '<p style="font-style:italic;color:#888;margin-bottom:20px">Answer more questions to see your match.</p>'}
+
+    <div class="results-list">
+      ${ranked.map((r, idx) => `
+        <div class="result-row">
+          <div class="result-header">
+            <span class="rank">${String(idx + 1).padStart(2,'0')}</span>
+            <div class="candidate-info">
+              <div class="cand-name">${r.name}<span class="party-pill party-${r.party}">${r.party}</span></div>
+              <div class="cand-tag">${r.tag}</div>
+            </div>
+            <span class="pct ${idx === 0 ? 'top' : ''}">${r.pct}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%;background:${color};opacity:${idx === 0 ? 1 : Math.max(0.4, 0.9 - idx*0.08)}"></div></div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="share-section">
+      <h3>Share your ballot</h3>
+      <p>Generate an image of your results to share or save for reference. Choose how much to share:</p>
+      <div class="share-toggle">
+        <button class="${state.shareMode === 'top' ? 'active' : ''}" onclick="setShareMode('top')">Top Pick Per Race</button>
+        <button class="${state.shareMode === 'full' ? 'active' : ''}" onclick="setShareMode('full')">Full Ranking</button>
+      </div>
+      <div class="share-buttons">
+        <button class="btn btn-primary" onclick="openShare()">Generate Image →</button>
+        <button class="btn btn-outline" onclick="restart()">Take Quiz Again</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <section>
+      <h2>Other races on your ballot</h2>
+      <p class="section-sub">These races have fewer competing positions to score, so we\u2019ve included candidate info instead.</p>
+      ${INFO_RACES.map(ir => `
+        <div class="info-section">
+          <div class="info-race-title">${ir.title}</div>
+          <div class="info-race-desc">${ir.desc}</div>
+          <div class="info-cands">
+            ${ir.candidates.map(c => `
+              <div class="info-cand">
+                <div class="info-cand-head">
+                  <div class="info-cand-name">${c.name}</div>
+                  ${c.party ? `<span class="party-pill party-${c.party}">${c.party}</span>` : ''}
+                </div>
+                ${c.tag ? `<div class="info-cand-tag">${c.tag}</div>` : ''}
+                <div class="info-cand-bio">${c.bio}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </section>
+
+    <div class="footer-note">
+      A high percentage means strong alignment on the issues you answered \u2014 not an endorsement. Your vote is yours alone. Sources: candidate websites, CalMatters, KQED, LAist, Ballotpedia, Wikipedia, debate coverage, and public statements.
+    </div>
+  `;
+}
+
+function switchRace(rk) {
+  state.activeRaceTab = rk;
+  renderResults();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setShareMode(mode) {
+  state.shareMode = mode;
+  renderResults();
+  setTimeout(() => {
+    const card = document.querySelector('.share-section');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 50);
+}
+
+function restart() {
+  if (!confirm('Take the quiz over from the start? Your current answers will be lost.')) return;
+  state.stage = 'intro';
+  state.currentQ = 0;
+  state.answers = {};
+  render();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SHARE CARD GENERATION (Canvas)
+// ═══════════════════════════════════════════════════════════════════
+function openShare() {
+  const modal = document.getElementById('share-modal');
+  modal.classList.add('show');
+  drawShareCard();
+}
+
+document.getElementById('close-modal').addEventListener('click', () => {
+  document.getElementById('share-modal').classList.remove('show');
+});
+document.getElementById('share-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'share-modal') {
+    document.getElementById('share-modal').classList.remove('show');
+  }
+});
+document.getElementById('download-card').addEventListener('click', () => {
+  const canvas = document.getElementById('card-preview');
+  const link = document.createElement('a');
+  link.download = 'my-ca-ballot.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+
+function drawShareCard() {
+  const canvas = document.getElementById('card-preview');
+  const ctx = canvas.getContext('2d');
+  const results = computeResults();
+  const dpr = window.devicePixelRatio || 1;
+
+  // Card dimensions (social-friendly aspect)
+  const W = 1080;
+  const isFull = state.shareMode === 'full';
+  // Calculate needed height
+  let neededH = 200; // header
+  if (isFull) {
+    RACE_ORDER.forEach(rk => {
+      const n = Object.keys(RACES[rk].candidates).length;
+      neededH += 60 + (n * 38) + 24;
+    });
+  } else {
+    neededH += RACE_ORDER.length * 88 + 24;
+  }
+  neededH += 100; // footer
+  const H = Math.max(1080, neededH);
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = '100%';
+  canvas.style.height = 'auto';
+  ctx.scale(dpr, dpr);
+
+  // Background
+  ctx.fillStyle = '#fffef9';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle gradient overlays
+  const grad1 = ctx.createRadialGradient(W*0.2, H*0.1, 0, W*0.2, H*0.1, W*0.5);
+  grad1.addColorStop(0, 'rgba(184,160,120,0.10)');
+  grad1.addColorStop(1, 'rgba(184,160,120,0)');
+  ctx.fillStyle = grad1;
+  ctx.fillRect(0, 0, W, H);
+
+  const PAD = 56;
+  let y = PAD;
+
+  // Kicker
+  ctx.fillStyle = '#8a7c5c';
+  ctx.font = '600 16px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('MY CALIFORNIA BALLOT  ·  JUNE 2, 2026', PAD, y + 16);
+  y += 40;
+
+  // Title
+  ctx.fillStyle = '#1a1a1a';
+  ctx.font = '900 64px "Playfair Display", serif';
+  ctx.fillText(isFull ? 'My full ballot ranking' : 'My ballot picks', PAD, y + 50);
+  y += 80;
+
+  // Rule
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(PAD, y, 80, 4);
+  y += 32;
+
+  // Subtitle
+  ctx.fillStyle = '#666';
+  ctx.font = 'italic 22px "Crimson Text", serif';
+  const ansCount = Object.keys(state.answers).length;
+  ctx.fillText(`Based on ${ansCount} answers about my views across 7 contested races`, PAD, y + 20);
+  y += 60;
+
+  RACE_ORDER.forEach(rk => {
+    const ranked = results[rk];
+    if (ranked[0].max === 0) return; // skip if no answers affected this race
+
+    // Race name
+    ctx.fillStyle = '#8a7c5c';
+    ctx.font = '600 14px Inter, sans-serif';
+    ctx.fillText(RACES[rk].title.toUpperCase(), PAD, y + 14);
+    y += 28;
+
+    if (isFull) {
+      // All candidates
+      ranked.forEach((r, idx) => {
+        // Party pill
+        const partyColors = { D:'#1e40af', R:'#991b1b', G:'#166534', NP:'#4b5563', NPP:'#4b5563', PF:'#7c2d12' };
+        ctx.fillStyle = partyColors[r.party] || '#4b5563';
+        ctx.fillRect(PAD, y - 14, 28, 18);
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(r.party, PAD + 14, y - 1);
+
+        // Name
+        ctx.textAlign = 'left';
+        ctx.fillStyle = idx === 0 ? '#1a1a1a' : '#444';
+        ctx.font = `${idx === 0 ? '700' : '400'} 22px "Playfair Display", serif`;
+        ctx.fillText(r.name, PAD + 40, y);
+
+        // Pct
+        ctx.fillStyle = idx === 0 ? '#1a1a1a' : '#888';
+        ctx.font = `${idx === 0 ? '700' : '400'} 22px "Playfair Display", serif`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${r.pct}%`, W - PAD, y);
+
+        // Bar
+        ctx.fillStyle = '#e8e6df';
+        ctx.fillRect(PAD + 40, y + 8, W - PAD - 40 - PAD, 4);
+        ctx.fillStyle = RACE_COLORS[rk];
+        ctx.globalAlpha = idx === 0 ? 1 : Math.max(0.4, 0.9 - idx*0.1);
+        ctx.fillRect(PAD + 40, y + 8, (W - PAD - 40 - PAD) * (r.pct / 100), 4);
+        ctx.globalAlpha = 1;
+
+        y += 38;
+      });
+      y += 16;
+    } else {
+      // Top pick only
+      const r = ranked[0];
+      const partyColors = { D:'#1e40af', R:'#991b1b', G:'#166534', NP:'#4b5563', NPP:'#4b5563', PF:'#7c2d12' };
+
+      // Party pill
+      ctx.fillStyle = partyColors[r.party] || '#4b5563';
+      ctx.fillRect(PAD, y - 4, 32, 22);
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(r.party, PAD + 16, y + 11);
+
+      // Name
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = '700 34px "Playfair Display", serif';
+      ctx.fillText(r.name, PAD + 46, y + 14);
+
+      // Tag + %
+      ctx.fillStyle = '#666';
+      ctx.font = '400 16px Inter, sans-serif';
+      ctx.fillText(`${r.tag}  ·  ${r.pct}% alignment`, PAD + 46, y + 40);
+
+      y += 68;
+    }
+  });
+
+  // Footer
+  ctx.fillStyle = '#e8e6df';
+  ctx.fillRect(PAD, y, W - 2*PAD, 1);
+  y += 30;
+  ctx.fillStyle = '#888';
+  ctx.font = 'italic 16px "Crimson Text", serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Generated by the California Ballot Quiz \u2014 your vote is yours alone.', PAD, y);
+}
+
+// Initial render
+render();
+</script>
+
+</body>
+</html>
